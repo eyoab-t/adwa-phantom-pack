@@ -1,0 +1,13 @@
+services:
+  phantom-pack:
+    build: .
+    image: black-october/phantom-pack:1.0.0
+    ports:
+      - "8093:8093"
+    environment:
+      # Local test value only; Adwa injects the real flag at runtime.
+      - FLAG=AdwaCTF{local_test_flag_phantom_pack}
+    networks: [chall]
+networks:
+  chall:
+    driver: bridge

@@ -32,7 +32,12 @@ def get_flag():
         value = os.environ.get(key)
         if value and value.strip():
             return value.strip()
-    for path in FLAG_FILES:
+    candidates = []
+    flag_path = os.environ.get("FLAG_PATH")
+    if flag_path:
+        candidates.append(Path(flag_path))
+    candidates.extend(FLAG_FILES)
+    for path in candidates:
         try:
             value = path.read_text(encoding="utf-8").strip()
         except OSError:
